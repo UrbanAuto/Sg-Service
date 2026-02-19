@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SG Service | Калькулятор доставки та розмитнення</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-layer"></div>
+
+    <header class="hero">
+      <div class="brand-block">
+        <h1>SG SERVICE</h1>
+      </div>
+    </header>
+
+    <div class="transport-lane" aria-hidden="true">
+      <div class="transport-icons">
+        <span class="icon-pin icon-us">🇺🇸</span>
+        <span class="icon-pin icon-pl">🇵🇱</span>
+      </div>
+      <div class="moving-track">
+        <span class="moving-icon icon-truck">🚚</span>
+        <span class="moving-icon icon-ship">🚢</span>
+        <span class="moving-icon icon-plane">✈️</span>
+      </div>
+      <div class="wave"></div>
+    </div>
+
+    <main class="layout">
+      <section class="card form-card">
+        <h2>Вхідні дані</h2>
+
+        <div class="grid">
+          <label>
+            <span>Вартість авто ($)</span>
+            <input id="carPrice" type="number" min="0" step="100" value="10000" />
+          </label>
+
+          <label>
+            <span>Аукціон</span>
+            <select id="auctionType">
+              <option value="copart">Copart</option>
+              <option value="iaai">IAAI</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Локація (з таблиці Фрахт)</span>
+            <select id="siteName"></select>
+          </label>
+
+          <label>
+            <span>Об'єм двигуна (л)</span>
+            <input id="engineVolume" type="number" min="0" step="0.1" value="2.0" />
+          </label>
+
+          <label>
+            <span>Послуга компанії ($)</span>
+            <input id="companyService" type="number" min="0" step="10" value="500" />
+          </label>
+
+          <label>
+            <span>Курс EUR → USD</span>
+            <input id="eurToUsd" type="number" min="0.5" step="0.01" value="1.08" />
+            <small id="eurRateInfo" class="rate-note">Офіційний курс Польщі (NBP): завантаження...</small>
+          </label>
+        </div>
+      </section>
+
+      <section class="card result-card">
+        <h2>Розрахунок</h2>
+        <div class="rows" id="resultRows"></div>
+
+        <div class="customs-box">
+          <div class="row">
+            <span class="label">Ввізне мито (10%)</span>
+            <span class="value" id="sValue">$0</span>
+          </div>
+          <div class="row">
+            <span class="label">ПДВ (21%)</span>
+            <span class="value" id="vatValue">$0</span>
+          </div>
+          <div class="row row--full">
+            <span class="label">Орієнтовний Акциз</span>
+            <span class="value" id="engineTaxValue">$0</span>
+          </div>
+          <div class="row row--strong row--full">
+            <span class="label">Разом розмитнення</span>
+            <span class="value" id="customsTotalValue">$0</span>
+          </div>
+        </div>
+
+        <div class="total-box">
+          <p>ЗАГАЛЬНА ВАРТІСТЬ</p>
+          <strong id="totalPrice">$0</strong>
+        </div>
+      </section>
+    </main>
+
+    <script src="copart-data.js"></script>
+    <script src="iaai-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

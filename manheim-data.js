@@ -1,0 +1,1 @@
+window.MANHEIM_LOGISTICS = {};
